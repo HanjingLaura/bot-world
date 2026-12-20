@@ -1,0 +1,403 @@
+.bw-fishing {
+  --ink: #172944;
+  color: var(--ink);
+  user-select: none;
+  width: min(100%, 440px);
+  margin-inline: auto;
+  padding-bottom: 3px;
+  font-size: 14px;
+  line-height: 1.4;
+  container-type: inline-size;
+}
+.bw-fishing button {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.bw-fishing button:focus-visible {
+  outline: 3px solid #1175cf;
+  outline-offset: 2px;
+}
+.bw-fishing button.bw-fishing-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #50c6ee;
+}
+.bw-fishing-scene {
+  width: 100%;
+  display: block;
+}
+.bw-fishing-scene g,
+.bw-fishing-scene path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bw-fishing-scene .bw-fishing-rod {
+  transform-origin: bottom left;
+}
+.bw-fishing-clouds {
+  animation: bw-fish-drift 18s ease-in-out alternate infinite;
+}
+.bw-fishing-gulls {
+  animation: bw-fish-drift 5s ease-in-out alternate-reverse infinite;
+}
+.bw-fishing-waves {
+  animation: bw-fish-wave 4s steps(6) alternate infinite;
+}
+.bw-fishing-glints {
+  animation: bw-fish-glint 1.9s steps(4) infinite;
+}
+.bw-fishing-eyes {
+  animation: bw-fish-blink 3.2s steps(2) infinite;
+}
+.bw-fishing-head {
+  animation: bw-fish-bob 1.5s steps(2) alternate infinite;
+}
+.bw-fishing-float {
+  animation: bw-fish-bob 0.7s steps(3) alternate infinite;
+}
+.bw-fishing-ripple {
+  animation: bw-fish-ripple 1.22s steps(6) infinite;
+}
+.bw-fishing-bite {
+  animation: bw-fish-bob 0.16s steps(2) alternate infinite;
+}
+.bw-fishing-shadow {
+  animation: bw-fish-wave 1s ease-in-out alternate infinite;
+}
+.bw-fishing-trophy {
+  animation:
+    bw-fish-arrive 0.45s ease-out,
+    bw-fish-bob 1s 0.45s alternate infinite;
+}
+.bw-fishing[data-phase='cast'] .bw-fishing-rod {
+  animation: bw-fish-cast 0.45s ease-out;
+}
+.bw-fishing[data-phase='cast'] .bw-fishing-line {
+  animation: bw-fish-line 0.36s steps(8);
+}
+.bw-fishing[data-phase='reel'] .bw-fishing-rod {
+  animation: bw-fish-tug 0.36s ease-out;
+}
+.bw-fishing[data-phase='landed'] .bw-fishing-rod {
+  transform: rotate(-10deg);
+}
+.bw-fishing-school {
+  animation: bw-fish-school 32s linear infinite;
+}
+.bw-fishing[data-phase='cast'] .bw-fishing-float {
+  animation:
+    bw-fish-splash 0.45s ease-out,
+    bw-fish-bob 0.7s 0.45s steps(3) alternate infinite;
+}
+.bw-fishing[data-phase='cast'] .bw-fishing-shadow {
+  animation: bw-fish-swim 1.4s ease-out;
+}
+.bw-fishing[data-phase='bite'] .bw-fishing-float {
+  animation: bw-fish-dive 0.3s steps(3) alternate infinite;
+}
+@keyframes bw-fish-drift {
+  to {
+    transform: translate(16px, -2px);
+  }
+}
+@keyframes bw-fish-wave {
+  to {
+    transform: translateX(6px);
+  }
+}
+@keyframes bw-fish-glint {
+  30% {
+    opacity: 0.41;
+  }
+  60% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.18;
+  }
+}
+@keyframes bw-fish-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.15);
+  }
+}
+@keyframes bw-fish-bob {
+  to {
+    transform: translateY(-2px);
+  }
+}
+@keyframes bw-fish-ripple {
+  from {
+    transform: scaleX(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: scaleX(1.6);
+  }
+}
+@keyframes bw-fish-arrive {
+  0% {
+    transform: translateY(20px) scale(0.2);
+  }
+  62% {
+    transform: translateY(-5px) scale(1.1);
+  }
+}
+@keyframes bw-fish-cast {
+  0% {
+    transform: rotate(-28deg);
+  }
+  62% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes bw-fish-tug {
+  35% {
+    transform: rotate(-12deg);
+  }
+}
+@keyframes bw-fish-line {
+  from {
+    stroke-dasharray: 0 60;
+  }
+  to {
+    stroke-dasharray: 60 60;
+  }
+}
+@keyframes bw-fish-school {
+  0% {
+    transform: translate(155px, 0);
+  }
+  52% {
+    transform: translate(0, -4px);
+  }
+  100% {
+    transform: translate(-150px, 6px);
+  }
+}
+@keyframes bw-fish-splash {
+  from {
+    transform: translate(-26px, -48px);
+  }
+  85% {
+    transform: translateY(2px);
+  }
+}
+@keyframes bw-fish-swim {
+  from {
+    transform: translate(118px, 9px);
+  }
+}
+@keyframes bw-fish-dive {
+  from {
+    transform: translateY(2px);
+  }
+  to {
+    transform: translateY(8px);
+  }
+}
+
+.bw-fishing-bar,
+.bw-fishing-clock {
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  background: var(--ink);
+}
+.bw-fishing-bar {
+  bottom: 13%;
+  height: 16px;
+  border-radius: 5px;
+  border: 2px solid #fcf6e4;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.bw-fishing-zone,
+.bw-fishing-center {
+  position: absolute;
+  height: 100%;
+  bottom: 0;
+  background: #49df88;
+  box-shadow:
+    inset 0 -3px #14896c,
+    inset 0 2px #acffae;
+}
+.bw-fishing-center {
+  background: #ffca2c;
+  box-shadow:
+    inset 0 -3px #ec8523,
+    inset 0 2px #fffbaa;
+}
+.bw-fishing-needle {
+  position: absolute;
+  left: 0;
+  top: -8px;
+  width: 9px;
+  height: calc(100% + 16px);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #fff;
+  transform: translateX(-50%);
+}
+.bw-fishing-clock {
+  bottom: 3.5%;
+  height: 6px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bw-fishing-clock span {
+  display: block;
+  height: 100%;
+  background: #ffdc55;
+  transform-origin: left;
+}
+.bw-fishing-cue {
+  text-align: center;
+  padding: 10px 0 9px;
+  font-weight: 750;
+  line-height: 19px;
+}
+.bw-fishing[data-phase='lost'] .bw-fishing-cue {
+  color: #b33824;
+}
+.bw-fishing[data-phase='landed'] .bw-fishing-cue {
+  color: #097252;
+}
+.bw-fishing button.bw-fishing-action {
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #ffcd43;
+  box-shadow:
+    inset 0 3px #fff79f,
+    inset 0 -4px #f39323,
+    0 3px var(--ink);
+  width: 100%;
+  position: relative;
+  height: 46px;
+  font-size: 17px;
+  font-weight: 850;
+}
+.bw-fishing[data-phase='bite'] .bw-fishing-action {
+  background: #ff8461;
+  box-shadow:
+    inset 0 3px #ffcb83,
+    inset 0 -4px #da5635,
+    0 3px var(--ink);
+}
+.bw-fishing-action kbd {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  background: #fff7d4;
+  border: 1px solid var(--ink);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 16px;
+}
+.bw-fishing-book {
+  margin-top: 18px;
+}
+.bw-fishing-book-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 750;
+}
+.bw-fishing-book-title span:last-child {
+  color: #406284;
+}
+.bw-fishing-species {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 7px;
+}
+.bw-fishing-species button {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 7px;
+  background: #d5f4fc;
+  border: 2px solid #367094;
+  box-shadow: inset 0 -3px #9dd5e6;
+}
+.bw-fishing-species svg {
+  width: 94%;
+}
+.bw-fishing-species [data-found='false'] {
+  border-color: #b5c4d0;
+  background: #eef0e9;
+  box-shadow: inset 0 2px #dce1e1;
+}
+.bw-fishing-species [data-found='false'] svg {
+  filter: saturate(0.32);
+  opacity: 0.55;
+}
+.bw-fishing-species [aria-pressed='true'] {
+  background: #ffec92;
+  border-color: var(--ink);
+  box-shadow: inset 0 -3px #fdb94e;
+}
+.bw-fishing-species [aria-pressed='true'] svg {
+  filter: none;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .bw-fishing-action:hover {
+    filter: brightness(1.06);
+  }
+  .bw-fishing-species button:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink);
+  }
+}
+.bw-fishing button.bw-fishing-action:active {
+  transform: translateY(2px);
+}
+@media (pointer: coarse) {
+  .bw-fishing-action kbd {
+    display: none;
+  }
+}
+@container (max-width: 349px) {
+  .bw-fishing-cue,
+  .bw-fishing-book-title {
+    font-size: 12px;
+  }
+  .bw-fishing-species {
+    gap: 2px;
+  }
+  .bw-fishing-species button {
+    border-width: 1px;
+    aspect-ratio: auto;
+  }
+  .bw-fishing-bar {
+    bottom: 16%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bw-fishing .bw-fishing-canvas .bw-fishing-scene * {
+    animation: none;
+  }
+}
